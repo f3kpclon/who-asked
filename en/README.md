@@ -54,7 +54,7 @@ Inside Claude Code:
 To have Claude use it without being asked, add this line to your project's `CLAUDE.md`:
 
 ```markdown
-Before the first code edit of each request, load the `who-asked-en:think-before-touch` skill. Not needed for trivial changes.
+Before the first code edit of each request, load the `who-asked-en:think-before-touch` skill, even if it was already loaded in this session, and show its block in a message before editing. Not needed for trivial changes.
 ```
 
 You can also load it by hand with `/who-asked-en:think-before-touch`. To remove it: `/plugin uninstall who-asked-en@who-asked`.
@@ -79,7 +79,7 @@ cp en/skills/SKILL.md "$PROJECT/.agents/skills/think-before-touch/"
 You can use the rules alone or add the skill as well. If you copy the skill, add this line to `AGENTS.md` so it is used without being asked for:
 
 ```markdown
-Before the first code edit of each request, load the `think-before-touch` skill. Not needed for trivial changes.
+Before the first code edit of each request, load the `think-before-touch` skill, even if it was already loaded in this session, and show its block in a message before editing. Not needed for trivial changes.
 ```
 
 This follows the [Cursor](https://cursor.com/docs/skills), [OpenCode](https://opencode.ai/docs/skills/) and [Codex](https://developers.openai.com/codex/skills) documentation, but we have not tried it in them yet.

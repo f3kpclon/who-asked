@@ -54,7 +54,7 @@ Dentro de Claude Code:
 Para que Claude la use sin que se la pidas, agrega esta línea al `CLAUDE.md` de tu proyecto:
 
 ```markdown
-Antes de la primera edición de código de cada pedido, cargar la skill `who-asked:antes-de-tocar`. No aplica a cambios triviales.
+Antes de la primera edición de código de cada pedido, cargar la skill `who-asked:antes-de-tocar`, aunque ya se haya cargado en esta sesión, y mostrar su bloque en un mensaje antes de editar. No aplica a cambios triviales.
 ```
 
 También puedes cargarla a mano con `/who-asked:antes-de-tocar`. Para quitarlo: `/plugin uninstall who-asked@who-asked`.
@@ -79,7 +79,7 @@ cp skills/SKILL.md "$PROYECTO/.agents/skills/antes-de-tocar/"
 Puedes usar solo las reglas o también la skill. Si copias la skill, agrega esta línea a `AGENTS.md` para que se use sin pedirla:
 
 ```markdown
-Antes de la primera edición de código de cada pedido, cargar la skill `antes-de-tocar`. No aplica a cambios triviales.
+Antes de la primera edición de código de cada pedido, cargar la skill `antes-de-tocar`, aunque ya se haya cargado en esta sesión, y mostrar su bloque en un mensaje antes de editar. No aplica a cambios triviales.
 ```
 
 Seguimos la documentación de [Cursor](https://cursor.com/docs/skills), [OpenCode](https://opencode.ai/docs/skills/) y [Codex](https://developers.openai.com/codex/skills), pero todavía no lo probamos en ellos.
