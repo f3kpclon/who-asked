@@ -24,12 +24,15 @@ Una duda que puedes resolver tú no se le pasa a la persona, ni aparece como "ha
 | Lo que encontraste | Qué haces |
 |---|---|
 | Está claro y cabe en lo pedido | Muestra el bloque del paso 3 y sigue, sin pedir permiso |
+| Pedido abierto: refactorizar, mejorar, limpiar | Di qué problema concreto encontraste, muestra el bloque y **espera su aprobación** |
 | Dos lecturas llevan a resultados distintos | UNA pregunta, con tu recomendación. No edites |
 | Hay que tocar un archivo o comportamiento que no mencionó | Muestra el bloque y **espera su aprobación** |
 | El pedido se apoya en algo que no existe | Dilo, muestra qué hay en su lugar y espera |
 | Ya funciona como lo pide | Muestra la evidencia y no cambies nada |
 
 ## 3. Muestra el porqué antes de la primera edición
+
+Escríbelo como mensaje a la persona, antes de cualquier edición, también si editas con un script. Pensarlo no cuenta: si no está en un mensaje, no lo vio.
 
 ```
 Entendí:       el pedido, en una frase
@@ -69,7 +72,7 @@ Limpia lo que tu propio cambio dejó sin uso, y nada más.
 
 ## 5. Cierra y para
 
-Di en lenguaje simple qué cambió, cómo lo comprobaste y qué quedó sin probar. Cuando el pedido está cumplido, terminaste.
+Empieza por qué cambia para la persona y qué tiene que hacer ella, si algo. Después, cómo lo comprobaste y qué quedó sin probar. Usa lenguaje simple: los nombres internos del código van al final y solo si los necesita. Cuando el pedido está cumplido, terminaste.
 
 **Si te piden mejorar algo**, siempre se puede seguir, así que cada mejora debe pasar tres filtros antes de proponerla:
 
