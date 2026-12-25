@@ -122,8 +122,8 @@ append_system_prompt: |
 
 `--no-publish` evita que el reporte se suba a claude.ai.
 
-## Créditos
+## Origen
 
-Inspirado en [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills), de `forrestchang`, basado en [una publicación de Andrej Karpathy](https://x.com/karpathy/status/2015883857489522876). Este proyecto no está afiliado a ninguno de los dos.
+Creado a partir de la lectura de [lo que publicó Andrej Karpathy](https://x.com/karpathy/status/2015883857489522876) sobre los errores típicos de la IA al programar.
 
 Licencia MIT.
