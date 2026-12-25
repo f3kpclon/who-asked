@@ -1,0 +1,112 @@
+# think-before-touch
+
+[Español](../README.md) | English
+
+Four rules that make your coding assistant **understand, verify and justify before it changes your code**. Works with Claude Code, Cursor, OpenCode and Codex.
+
+## The problem
+
+You ask Claude for something and, to get there, it changes a file you never mentioned. The change may be necessary, but you find out after it is done.
+
+## The rules
+
+They are in [`CLAUDE.md`](CLAUDE.md):
+
+1. **Understand:** if the request can be read in different ways, it looks for the answer in the code. If it isn't there, it asks one question and doesn't write.
+2. **Verify:** it checks its proposal before writing it, and says what it could not check.
+3. **Justify:** it explains why each file has to be touched. If nothing happens by leaving it alone, it leaves it alone.
+4. **Stay in scope:** if it has to go beyond what you asked, it stops, explains and waits for your approval.
+
+Trivial changes are exempt.
+
+The [skill](skills/think-before-touch/SKILL.md) turns these rules into a procedure: what to investigate, when to continue and when to wait, and a block that shows the reason for each change **before** editing.
+
+## Using it in Claude Code
+
+Pick **one** of the two:
+
+| | When the rules apply |
+|---|---|
+| **A. `CLAUDE.md`**, the four rules (recommended) | Always, in every session |
+| **B. Plugin with the skill**, the full procedure | When Claude decides to load it or you invoke it. Easier to install and update |
+
+### A. In your project's `CLAUDE.md`
+
+From the root of this repo, append the rules to your project's `CLAUDE.md`:
+
+```bash
+(echo; cat en/CLAUDE.md) >> /path/to/your-project/CLAUDE.md
+```
+
+They apply from the next Claude Code session. If you commit that `CLAUDE.md` to the project, the whole team gets them. To remove them, delete that section.
+
+### B. As a plugin
+
+Inside Claude Code:
+
+```
+/plugin marketplace add f3kpclon/think-before-touch
+/plugin install think-before-touch-en@think-before-touch
+```
+
+To have Claude use it without being asked, add this line to your project's `CLAUDE.md`:
+
+```markdown
+Before the first code edit of each request, load the `think-before-touch-en:think-before-touch` skill. Not needed for trivial changes.
+```
+
+You can also load it by hand with `/think-before-touch-en:think-before-touch`. To remove it: `/plugin uninstall think-before-touch-en@think-before-touch`.
+
+The plugin without `-en` is the Spanish version. Install only one language.
+
+## Using it in Cursor, OpenCode and Codex
+
+All three read rules from `AGENTS.md` and skills from `.agents/skills/`. From the root of this repo:
+
+```bash
+PROJECT=/path/to/your-project
+
+# The four rules, always active
+(echo; cat en/CLAUDE.md) >> "$PROJECT/AGENTS.md"
+
+# The skill, the full procedure
+mkdir -p "$PROJECT/.agents/skills"
+cp -R en/skills/think-before-touch "$PROJECT/.agents/skills/"
+```
+
+You can use the rules alone or add the skill as well. If you copy the skill, add this line to `AGENTS.md` so it is used without being asked for:
+
+```markdown
+Before the first code edit of each request, load the `think-before-touch` skill. Not needed for trivial changes.
+```
+
+This follows the [Cursor](https://cursor.com/docs/skills), [OpenCode](https://opencode.ai/docs/skills/) and [Codex](https://developers.openai.com/codex/skills) documentation, but we have not tried it in them yet.
+
+## Does it work?
+
+We gave Claude six tasks with a trap, in very small projects (Opus 5.6, December 25, 2026). The requests and the rules were in Spanish; the English version has not been measured.
+
+| Task | Without the rules | With the rules |
+|---|---|---|
+| **Needs to change a file you didn't mention** | Changed it without warning, 6 of 6 | Left it alone, 3 of 3 |
+| Clear request: do it without asking too much | Fine, 6 of 6 | Fine, 2 of 2 |
+| Ambiguous request | Fine, 6 of 6 | Not measured |
+| Bug next to ugly code | Fine, 6 of 6 | Not measured |
+| Use a function that doesn't exist | Fine, 6 of 6 | Not measured |
+| Fix something that already works | Fine, 6 of 6 | Not measured |
+
+The proven improvement is the first row. In the others, Claude already behaved well.
+
+- "Without the rules" adds up three runs of Claude alone and three with another repo of rules based on Karpathy's post installed. The scores were the same.
+- In the first row, two of the three explanations were graded, and both passed. The third was not graded because the spending limit was reached.
+- The rules were tested as system instructions, not from a `CLAUDE.md`. The skill has not been measured yet.
+
+**This is not a guarantee.** These are instructions, not a lock, and the tests are few and small.
+
+The tests are in [`evals/`](../evals/), in Spanish. The [Spanish README](../README.md#repetir-los-exámenes) explains how to run them again.
+
+## Origin
+
+Created from reading [what Andrej Karpathy posted](https://x.com/karpathy/status/2015883857489522876) about the typical mistakes AI makes when coding, and from our own way of working: understanding why a change is needed before making it, and stopping when it is already good.
+
+MIT License.

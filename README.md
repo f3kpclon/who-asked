@@ -1,8 +1,8 @@
 # think-before-touch
 
-Cuatro reglas para que tu asistente de código **entienda, verifique y justifique antes de modificar tu código**. Sirve en Claude Code, Cursor, OpenCode y Codex.
+Español | [English](en/README.md)
 
-**In English:** the same rules and skill are in [`en/`](en/). Use `en/CLAUDE.md` and `en/skills/think-before-touch` in the commands below.
+Cuatro reglas para que tu asistente de código **entienda, verifique y justifique antes de modificar tu código**. Sirve en Claude Code, Cursor, OpenCode y Codex.
 
 ## El problema
 
