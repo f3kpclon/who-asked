@@ -1,0 +1,9 @@
+{
+  "name": "think-before-touch-en",
+  "version": "0.1.0",
+  "description": "Understand, verify and justify before changing code.",
+  "author": {
+    "name": "Félix Sotelo"
+  },
+  "license": "MIT"
+}

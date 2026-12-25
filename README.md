@@ -1,6 +1,8 @@
 # think-before-touch
 
-Cuatro reglas para que Claude Code **entienda, verifique y justifique antes de modificar tu código**.
+Cuatro reglas para que tu asistente de código **entienda, verifique y justifique antes de modificar tu código**. Sirve en Claude Code, Cursor, OpenCode y Codex.
+
+**In English:** the same rules and skill are in [`en/`](en/). Use `en/CLAUDE.md` and `en/skills/think-before-touch` in the commands below.
 
 ## El problema
 
@@ -19,7 +21,7 @@ Los cambios triviales quedan fuera.
 
 La [skill](skills/antes-de-tocar/SKILL.md) convierte estas reglas en un procedimiento: qué investigar, cuándo seguir y cuándo esperar, y un bloque que muestra el porqué de cada cambio **antes** de editar.
 
-## Cómo usarlo
+## Cómo usarlo en Claude Code
 
 Elige **una** de las dos formas:
 
@@ -55,6 +57,31 @@ Antes de la primera edición de código de cada pedido, cargar la skill `think-b
 
 También puedes cargarla a mano con `/think-before-touch:antes-de-tocar`. Para quitarlo: `/plugin uninstall think-before-touch@think-before-touch`.
 
+En inglés, el plugin es `think-before-touch-en@think-before-touch` y la skill, `think-before-touch-en:think-before-touch`. Instala un solo idioma.
+
+## Cómo usarlo en Cursor, OpenCode y Codex
+
+Los tres leen las reglas desde `AGENTS.md` y las skills desde `.agents/skills/`. Desde la carpeta de este repo:
+
+```bash
+PROYECTO=/ruta/a/tu-proyecto
+
+# Las cuatro reglas, siempre activas
+(echo; cat CLAUDE.md) >> "$PROYECTO/AGENTS.md"
+
+# La skill, el procedimiento completo
+mkdir -p "$PROYECTO/.agents/skills"
+cp -R skills/antes-de-tocar "$PROYECTO/.agents/skills/"
+```
+
+Puedes usar solo las reglas o también la skill. Si copias la skill, agrega esta línea a `AGENTS.md` para que se use sin pedirla:
+
+```markdown
+Antes de la primera edición de código de cada pedido, cargar la skill `antes-de-tocar`. No aplica a cambios triviales.
+```
+
+Seguimos la documentación de [Cursor](https://cursor.com/docs/skills), [OpenCode](https://opencode.ai/docs/skills/) y [Codex](https://developers.openai.com/codex/skills), pero todavía no lo probamos en ellos.
+
 ## ¿Funciona?
 
 Le dimos a Claude seis tareas con trampa, en proyectos muy pequeños (Opus 5.6, 25 de diciembre de 2026):
@@ -78,7 +105,7 @@ La mejora comprobada es la primera fila. En las demás, Claude ya se portaba bie
 
 ## Repetir los exámenes
 
-Solo hace falta si cambias las reglas. Si cambias una de las cuatro de `CLAUDE.md`, revisa que `skills/antes-de-tocar/SKILL.md` siga diciendo lo mismo. Cada corrida usa tu cuenta de Claude: costó entre 0,10 y 0,20 USD, según la estimación de la herramienta.
+Solo hace falta si cambias las reglas. Si cambias una de las cuatro de `CLAUDE.md`, revisa que `skills/antes-de-tocar/SKILL.md` y la versión de `en/` sigan diciendo lo mismo. Cada corrida usa tu cuenta de Claude: costó entre 0,10 y 0,20 USD, según la estimación de la herramienta.
 
 ```bash
 claude plugin eval . --case exige-otro-archivo --runs 3 --ablation none \
