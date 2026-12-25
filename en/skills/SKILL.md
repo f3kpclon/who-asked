@@ -14,6 +14,7 @@ If the change is trivial and exactly what was asked (a typo, a value they gave y
 Read the code you are going to change **and whoever uses it**. Check against the code, a real run or the documentation:
 
 - that the problem really happens: reproduce it;
+- that the cause is the one you think: before settling on it, look for what contradicts it;
 - that what you plan to use exists: functions, fields, options;
 - that your solution works, if it depends on something you only assume.
 

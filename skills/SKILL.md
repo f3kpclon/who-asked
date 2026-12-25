@@ -14,6 +14,7 @@ Si el cambio es trivial y es justo lo pedido (una errata, un valor que te dieron
 Lee el código que vas a cambiar **y quién lo usa**. Comprueba con el código, una ejecución o la documentación:
 
 - que el problema ocurre de verdad: reprodúcelo;
+- que la causa es esa: antes de darla por cierta, busca qué la contradice;
 - que existe lo que piensas usar: funciones, campos, opciones;
 - que tu solución funciona, si depende de algo que solo supones.
 
