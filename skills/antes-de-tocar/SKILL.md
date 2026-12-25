@@ -40,19 +40,19 @@ Tocaré:        archivo → por qué hace falta → qué pasa si no lo toco
 
 Si "qué pasa si no lo toco" se responde con "nada", ese archivo sale de la lista. Si de algo sin confirmar depende la solución, vuelve al paso 1.
 
-**Ejemplo.** Pedido: "En `reporte.py`, muestra el teléfono de cada cliente".
+**Ejemplo.** Pedido: "En `perfil.js`, muestra desde cuándo es usuario".
 
 ```
-Entendí:       agregar el teléfono a cada línea del reporte
-Verifiqué:     el CSV ya trae el teléfono → clientes.csv
-               Cliente no lo guarda → clientes.py
-               boletin.py también crea Clientes → búsqueda de usos
+Entendí:       agregar la fecha de registro a la pantalla de perfil
+Verifiqué:     la fecha ya se guarda → columna creado_en en esquema.sql
+               la API no la devuelve → api/usuario.py
+               la app móvil usa esa misma API → búsqueda de usos
 Sin confirmar: nada
-Tocaré:        reporte.py → es lo pedido
-               clientes.py → sin esto el reporte no tiene el dato (no lo mencionaste)
+Tocaré:        perfil.js → es lo pedido
+               api/usuario.py → sin esto la pantalla no recibe la fecha (no lo mencionaste)
 ```
 
-> `clientes.py` no estaba en tu pedido. Haría el teléfono opcional para no romper `boletin.py`. ¿Lo cambio?
+> `api/usuario.py` no estaba en tu pedido. Solo agregaría un campo, sin cambiar los que usa la app móvil. ¿Lo cambio?
 
 ## 4. Edita solo lo declarado
 
