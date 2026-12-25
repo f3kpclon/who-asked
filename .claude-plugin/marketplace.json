@@ -1,5 +1,5 @@
 {
-  "name": "think-before-touch",
+  "name": "who-asked",
   "owner": {
     "name": "Félix Sotelo"
   },
@@ -8,12 +8,12 @@
   },
   "plugins": [
     {
-      "name": "think-before-touch",
+      "name": "who-asked",
       "source": "./",
       "description": "Claude entiende, verifica y justifica antes de modificar código."
     },
     {
-      "name": "think-before-touch-en",
+      "name": "who-asked-en",
       "source": "./en",
       "description": "Understand, verify and justify before changing code."
     }

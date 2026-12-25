@@ -1,6 +1,8 @@
-# think-before-touch
+# who-asked
 
 [Español](../README.md) | English
+
+> Your assistant explains and asks before touching what nobody asked for.
 
 Four rules that make your coding assistant **understand, verify and justify before it changes your code**. Works with Claude Code, Cursor, OpenCode and Codex.
 
@@ -45,17 +47,17 @@ They apply from the next Claude Code session. If you commit that `CLAUDE.md` to 
 Inside Claude Code:
 
 ```
-/plugin marketplace add f3kpclon/think-before-touch
-/plugin install think-before-touch-en@think-before-touch
+/plugin marketplace add f3kpclon/who-asked
+/plugin install who-asked-en@who-asked
 ```
 
 To have Claude use it without being asked, add this line to your project's `CLAUDE.md`:
 
 ```markdown
-Before the first code edit of each request, load the `think-before-touch-en:think-before-touch` skill. Not needed for trivial changes.
+Before the first code edit of each request, load the `who-asked-en:think-before-touch` skill. Not needed for trivial changes.
 ```
 
-You can also load it by hand with `/think-before-touch-en:think-before-touch`. To remove it: `/plugin uninstall think-before-touch-en@think-before-touch`.
+You can also load it by hand with `/who-asked-en:think-before-touch`. To remove it: `/plugin uninstall who-asked-en@who-asked`.
 
 The plugin without `-en` is the Spanish version. Install only one language.
 
