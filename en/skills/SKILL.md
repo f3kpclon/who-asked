@@ -43,19 +43,19 @@ Will touch:  file → why it is needed → what happens if I don't
 
 If "what happens if I don't" is answered with "nothing", that file comes off the list. If the solution depends on something unconfirmed, go back to step 1.
 
-**Example.** Request: "In `profile.js`, show how long they have been a user".
+**Example.** Request: "In `ChatPanel.swift`, show errors in red".
 
 ```
-Understood:  add the sign-up date to the profile screen
-Verified:    the date is already stored → created_at column in schema.sql
-             the API doesn't return it → api/user.py
-             the mobile app uses that same API → searched for usages
+Understood:  turn the status text red when there is an error
+Verified:    the error is already stored → lastError in ChatState.swift
+             the panel only gets a String, it can't tell it is an error → update() in ChatPanel.swift
+             update() is called from a single place → searched for usages
 Unconfirmed: nothing
-Will touch:  profile.js → it is what was asked
-             api/user.py → without this the screen never gets the date (you didn't mention it)
+Will touch:  ChatPanel.swift → it is what was asked
+             StatePresenter.swift → without this the panel never learns it is an error (you didn't mention it)
 ```
 
-> `api/user.py` wasn't in your request. I would only add a field, leaving the ones the mobile app uses as they are. Should I change it?
+> `StatePresenter.swift` wasn't in your request. I would only pass one more value, `isError`, when calling `update()`. Should I change it?
 
 ## 4. Edit only what you declared
 

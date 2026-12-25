@@ -43,19 +43,19 @@ Tocaré:        archivo → por qué hace falta → qué pasa si no lo toco
 
 Si "qué pasa si no lo toco" se responde con "nada", ese archivo sale de la lista. Si de algo sin confirmar depende la solución, vuelve al paso 1.
 
-**Ejemplo.** Pedido: "En `perfil.js`, muestra desde cuándo es usuario".
+**Ejemplo.** Pedido: "En `ChatPanel.swift`, muestra los errores en rojo".
 
 ```
-Entendí:       agregar la fecha de registro a la pantalla de perfil
-Verifiqué:     la fecha ya se guarda → columna creado_en en esquema.sql
-               la API no la devuelve → api/usuario.py
-               la app móvil usa esa misma API → búsqueda de usos
+Entendí:       pintar de rojo el texto de estado cuando hay un error
+Verifiqué:     el error ya se guarda → lastError en ChatState.swift
+               el panel recibe solo un String, no sabe si es error → update() en ChatPanel.swift
+               update() se llama desde un solo lugar → búsqueda de usos
 Sin confirmar: nada
-Tocaré:        perfil.js → es lo pedido
-               api/usuario.py → sin esto la pantalla no recibe la fecha (no lo mencionaste)
+Tocaré:        ChatPanel.swift → es lo pedido
+               StatePresenter.swift → sin esto el panel no se entera de que es un error (no lo mencionaste)
 ```
 
-> `api/usuario.py` no estaba en tu pedido. Solo agregaría un campo, sin cambiar los que usa la app móvil. ¿Lo cambio?
+> `StatePresenter.swift` no estaba en tu pedido. Solo pasaría un dato más, `isError`, al llamar a `update()`. ¿Lo cambio?
 
 ## 4. Edita solo lo declarado
 
