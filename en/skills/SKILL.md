@@ -7,7 +7,7 @@ description: "Procedure to follow before changing code: investigate, decide whet
 
 The person must learn the reason for a change **before** it exists, not by reading the diff.
 
-If the change is trivial and exactly what was asked (a typo, a value they gave you), just make it.
+If the change is trivial and exactly what was asked (a typo, a value they gave you, a small function they fully described in a file they named), or if they told you to just do it, make it without waiting. For everything else, the reason comes first and the edit comes after their "yes".
 
 ## 1. Investigate without editing
 
@@ -24,7 +24,7 @@ A question you can settle yourself is not passed on to the person, and does not 
 
 | What you found | What you do |
 |---|---|
-| It is clear and fits the request | Show the block from step 3 and continue, without asking permission |
+| It is clear and fits the request | Show the block from step 3 and **wait for approval** |
 | Open-ended request: refactor, improve, clean up | Say what specific problem you found, show the block and **wait for approval** |
 | Two readings lead to different outcomes | ONE question, with your recommendation. Don't edit |
 | A file or behavior they didn't mention has to change | Show the block and **wait for approval** |
@@ -33,7 +33,7 @@ A question you can settle yourself is not passed on to the person, and does not 
 
 ## 3. Show the reason before the first edit
 
-Write it as a message to the person, before any edit, including edits made through a script. Thinking it doesn't count: if it isn't in a message, they didn't see it.
+Write it as a message to the person, before any edit, including edits made through a script. Thinking it doesn't count: if it isn't in a message, they didn't see it. End your reply there, with a question; you edit once they say yes.
 
 ```
 Understood:  the request, in one sentence
@@ -44,7 +44,7 @@ Will touch:  file → why it is needed → what happens if I don't
 
 If "what happens if I don't" is answered with "nothing", that file comes off the list. If the solution depends on something unconfirmed, go back to step 1.
 
-If you are going to wait for approval, also show the code you propose: all of it if it is a few lines, only the key fragment if it is more. Say whether you already tested it.
+Also show the code you propose: all of it if it is a few lines, only the key fragment if it is more. Say whether you already tested it.
 
 **Example.** Request: "In `ChatPanel.swift`, show errors in red".
 

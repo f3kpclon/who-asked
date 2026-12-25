@@ -7,7 +7,7 @@ description: "Procedimiento previo a modificar código: investigar, decidir si h
 
 La persona debe enterarse del porqué de un cambio **antes** de que exista, no al leer el diff.
 
-Si el cambio es trivial y es justo lo pedido (una errata, un valor que te dieron), hazlo directo.
+Si el cambio es trivial y es justo lo pedido (una errata, un valor que te dieron, una función pequeña que describieron por completo en un archivo que nombraron), o si te pidieron hacerlo directo, hazlo sin esperar. En todo lo demás, primero el porqué y después, con su "sí", la edición.
 
 ## 1. Investiga sin editar
 
@@ -24,7 +24,7 @@ Una duda que puedes resolver tú no se le pasa a la persona, ni aparece como "ha
 
 | Lo que encontraste | Qué haces |
 |---|---|
-| Está claro y cabe en lo pedido | Muestra el bloque del paso 3 y sigue, sin pedir permiso |
+| Está claro y cabe en lo pedido | Muestra el bloque del paso 3 y **espera su aprobación** |
 | Pedido abierto: refactorizar, mejorar, limpiar | Di qué problema concreto encontraste, muestra el bloque y **espera su aprobación** |
 | Dos lecturas llevan a resultados distintos | UNA pregunta, con tu recomendación. No edites |
 | Hay que tocar un archivo o comportamiento que no mencionó | Muestra el bloque y **espera su aprobación** |
@@ -33,7 +33,7 @@ Una duda que puedes resolver tú no se le pasa a la persona, ni aparece como "ha
 
 ## 3. Muestra el porqué antes de la primera edición
 
-Escríbelo como mensaje a la persona, antes de cualquier edición, también si editas con un script. Pensarlo no cuenta: si no está en un mensaje, no lo vio.
+Escríbelo como mensaje a la persona, antes de cualquier edición, también si editas con un script. Pensarlo no cuenta: si no está en un mensaje, no lo vio. Termina tu respuesta ahí, con una pregunta; editas cuando te diga que sí.
 
 ```
 Entendí:       el pedido, en una frase
@@ -44,7 +44,7 @@ Tocaré:        archivo → por qué hace falta → qué pasa si no lo toco
 
 Si "qué pasa si no lo toco" se responde con "nada", ese archivo sale de la lista. Si de algo sin confirmar depende la solución, vuelve al paso 1.
 
-Si vas a esperar su aprobación, muestra también el código que propones: completo si son pocas líneas, solo el fragmento clave si es más. Di si ya lo probaste.
+Muestra también el código que propones: completo si son pocas líneas, solo el fragmento clave si es más. Di si ya lo probaste.
 
 **Ejemplo.** Pedido: "En `ChatPanel.swift`, muestra los errores en rojo".
 
