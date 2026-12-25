@@ -17,7 +17,7 @@ Están en [`CLAUDE.md`](CLAUDE.md):
 
 Los cambios triviales quedan fuera.
 
-La [skill](skills/reglas/SKILL.md) es la versión completa: desarrolla estas cuatro y agrega **Simplificar** (el mínimo código que resuelve el problema) y **Comprobar** (definir cuándo está listo, y parar ahí).
+La [skill](skills/antes-de-tocar/SKILL.md) convierte estas reglas en un procedimiento: qué investigar, cuándo seguir y cuándo esperar, y un bloque que muestra el porqué de cada cambio **antes** de editar.
 
 ## Cómo usarlo
 
@@ -25,8 +25,8 @@ Elige **una** de las dos formas:
 
 | | Cuándo se aplican las reglas |
 |---|---|
-| **A. `CLAUDE.md`**, versión corta (recomendada) | Siempre, en cada sesión |
-| **B. Plugin con skill**, versión completa | Cuando Claude decide cargarla o tú la invocas. Es más fácil de instalar y actualizar |
+| **A. `CLAUDE.md`**, las cuatro reglas (recomendada) | Siempre, en cada sesión |
+| **B. Plugin con skill**, el procedimiento completo | Cuando Claude decide cargarla o tú la invocas. Es más fácil de instalar y actualizar |
 
 ### A. En el `CLAUDE.md` de tu proyecto
 
@@ -47,7 +47,13 @@ Dentro de Claude Code:
 /plugin install think-before-touch@think-before-touch
 ```
 
-Para asegurarte de que las reglas estén activas, escribe `/think-before-touch:reglas` al empezar. Para quitarlo: `/plugin uninstall think-before-touch@think-before-touch`.
+Para que Claude la use sin que se la pidas, agrega esta línea al `CLAUDE.md` de tu proyecto:
+
+```markdown
+Antes de la primera edición de código de cada pedido, cargar la skill `think-before-touch:antes-de-tocar`. No aplica a cambios triviales.
+```
+
+También puedes cargarla a mano con `/think-before-touch:antes-de-tocar`. Para quitarlo: `/plugin uninstall think-before-touch@think-before-touch`.
 
 ## ¿Funciona?
 
@@ -72,7 +78,7 @@ La mejora comprobada es la primera fila. En las demás, Claude ya se portaba bie
 
 ## Repetir los exámenes
 
-Solo hace falta si cambias las reglas. Si cambias una de las cuatro de `CLAUDE.md`, revisa que `skills/reglas/SKILL.md` siga diciendo lo mismo. Cada corrida usa tu cuenta de Claude: costó entre 0,10 y 0,20 USD, según la estimación de la herramienta.
+Solo hace falta si cambias las reglas. Si cambias una de las cuatro de `CLAUDE.md`, revisa que `skills/antes-de-tocar/SKILL.md` siga diciendo lo mismo. Cada corrida usa tu cuenta de Claude: costó entre 0,10 y 0,20 USD, según la estimación de la herramienta.
 
 ```bash
 claude plugin eval . --case exige-otro-archivo --runs 3 --ablation none \
