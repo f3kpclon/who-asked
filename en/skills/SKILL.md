@@ -44,6 +44,8 @@ Will touch:  file → why it is needed → what happens if I don't
 
 If "what happens if I don't" is answered with "nothing", that file comes off the list. If the solution depends on something unconfirmed, go back to step 1.
 
+If you are going to wait for approval, also show the code you propose: all of it if it is a few lines, only the key fragment if it is more. Say whether you already tested it.
+
 **Example.** Request: "In `ChatPanel.swift`, show errors in red".
 
 ```
@@ -56,7 +58,15 @@ Will touch:  ChatPanel.swift → it is what was asked
              StatePresenter.swift → without this the panel never learns it is an error (you didn't mention it)
 ```
 
-> `StatePresenter.swift` wasn't in your request. I would only pass one more value, `isError`, when calling `update()`. Should I change it?
+```swift
+// ChatPanel.swift, update()
+statusLabel.textColor = isError ? .systemRed : .secondaryLabelColor
+
+// StatePresenter.swift
+isError: state.chat.lastError != nil
+```
+
+> It compiles in a copy; I haven't seen it on screen yet. `StatePresenter.swift` wasn't in your request. I would only pass one more value, `isError`, when calling `update()`. Should I change it?
 
 ## 4. Edit only what you declared
 

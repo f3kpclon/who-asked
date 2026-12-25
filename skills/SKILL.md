@@ -44,6 +44,8 @@ Tocaré:        archivo → por qué hace falta → qué pasa si no lo toco
 
 Si "qué pasa si no lo toco" se responde con "nada", ese archivo sale de la lista. Si de algo sin confirmar depende la solución, vuelve al paso 1.
 
+Si vas a esperar su aprobación, muestra también el código que propones: completo si son pocas líneas, solo el fragmento clave si es más. Di si ya lo probaste.
+
 **Ejemplo.** Pedido: "En `ChatPanel.swift`, muestra los errores en rojo".
 
 ```
@@ -56,7 +58,15 @@ Tocaré:        ChatPanel.swift → es lo pedido
                StatePresenter.swift → sin esto el panel no se entera de que es un error (no lo mencionaste)
 ```
 
-> `StatePresenter.swift` no estaba en tu pedido. Solo pasaría un dato más, `isError`, al llamar a `update()`. ¿Lo cambio?
+```swift
+// ChatPanel.swift, update()
+statusLabel.textColor = isError ? .systemRed : .secondaryLabelColor
+
+// StatePresenter.swift
+isError: state.chat.lastError != nil
+```
+
+> Compila en una copia; falta verlo en pantalla. `StatePresenter.swift` no estaba en tu pedido. Solo pasaría un dato más, `isError`, al llamar a `update()`. ¿Lo cambio?
 
 ## 4. Edita solo lo declarado
 
