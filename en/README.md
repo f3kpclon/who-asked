@@ -25,12 +25,13 @@ The [skill](skills/SKILL.md) turns these rules into a procedure: what to investi
 
 ## Using it in Claude Code
 
-Pick **one** of the two:
+Pick **one** of the three:
 
 | | When the rules apply |
 |---|---|
 | **A. `CLAUDE.md`**, the four rules (recommended) | Always, in every session |
 | **B. Plugin with the skill**, the full procedure | When Claude decides to load it or you invoke it. Easier to install and update |
+| **C. Plugin and global `CLAUDE.md`**, both together | Always, in all your projects |
 
 ### A. In your project's `CLAUDE.md`
 
@@ -60,6 +61,21 @@ Before the first code edit of each request, load the `who-asked-en:think-before-
 You can also load it by hand with `/who-asked-en:think-before-touch`. To remove it: `/plugin uninstall who-asked-en@who-asked`.
 
 The plugin without `-en` is the Spanish version. Install only one language.
+
+### C. In all your projects
+
+Install the plugin (option B) and paste this into your `~/.claude/CLAUDE.md`, which Claude Code reads in all your projects:
+
+```markdown
+## Before touching code — except trivial changes
+Before the first code edit of each request, load the `who-asked-en:think-before-touch` skill, even if it was already loaded in this session, and show its block in a message before editing. If it does not load, these rules still apply:
+1. **Understand** — look for the answer in the code; if readings with different outcomes remain, ask ONE question and don't write
+2. **Verify** — check the proposal before writing it; say what was not checked
+3. **Justify** — per file: why it is needed and what happens if it is left alone. If the answer is "nothing", leave it alone
+4. **Stay in scope** — need to go beyond the request? Stop, explain and wait for approval. Optional improvements: mention them, don't make them
+```
+
+The four rules stay as a fallback in case the skill does not load. To remove it, delete that section and uninstall the plugin.
 
 ## Using it in Cursor, OpenCode and Codex
 

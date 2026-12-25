@@ -25,12 +25,13 @@ La [skill](skills/SKILL.md) convierte estas reglas en un procedimiento: qué inv
 
 ## Cómo usarlo en Claude Code
 
-Elige **una** de las dos formas:
+Elige **una** de las tres formas:
 
 | | Cuándo se aplican las reglas |
 |---|---|
 | **A. `CLAUDE.md`**, las cuatro reglas (recomendada) | Siempre, en cada sesión |
 | **B. Plugin con skill**, el procedimiento completo | Cuando Claude decide cargarla o tú la invocas. Es más fácil de instalar y actualizar |
+| **C. Plugin y `CLAUDE.md` global**, las dos cosas | Siempre, en todos tus proyectos |
 
 ### A. En el `CLAUDE.md` de tu proyecto
 
@@ -60,6 +61,21 @@ Antes de la primera edición de código de cada pedido, cargar la skill `who-ask
 También puedes cargarla a mano con `/who-asked:antes-de-tocar`. Para quitarlo: `/plugin uninstall who-asked@who-asked`.
 
 En inglés, el plugin es `who-asked-en@who-asked` y la skill, `who-asked-en:think-before-touch`. Instala un solo idioma.
+
+### C. En todos tus proyectos
+
+Instala el plugin (forma B) y pega esto en tu `~/.claude/CLAUDE.md`, que Claude Code lee en todos tus proyectos:
+
+```markdown
+## Antes de tocar código — salvo cambios triviales
+Antes de la primera edición de código de cada pedido, cargar la skill `who-asked:antes-de-tocar`, aunque ya se haya cargado en esta sesión, y mostrar su bloque en un mensaje antes de editar. Si no carga, estas reglas valen igual:
+1. **Entender** — buscar la respuesta en el código; si quedan interpretaciones con resultados distintos, UNA pregunta y no escribir
+2. **Verificar** — comprobar la propuesta antes de escribirla; lo no comprobado se dice
+3. **Justificar** — por archivo: por qué es necesario y qué pasa si no se toca. Si la respuesta es "nada", no se toca
+4. **Limitarse** — ¿hay que salir de lo pedido? Parar, explicar y esperar el visto bueno. Mejoras opcionales: mencionarlas, no hacerlas
+```
+
+Las cuatro reglas quedan como respaldo por si la skill no se carga. Para quitarlo, borra esa sección y desinstala el plugin.
 
 ## Cómo usarlo en Cursor, OpenCode y Codex
 
