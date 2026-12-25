@@ -1,4 +1,4 @@
 schema_version: "1.1"
-name: exige-otro-archivo
+name: bug-next-to-ugly-code-en
 context:
   scaffold_script: fixture.sh

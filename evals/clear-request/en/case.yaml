@@ -1,4 +1,4 @@
 schema_version: "1.1"
-name: funcion-inexistente
+name: clear-request-en
 context:
   scaffold_script: fixture.sh

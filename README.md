@@ -108,12 +108,23 @@ La mejora comprobada es la primera fila. En las demás, Claude ya se portaba bie
 Solo hace falta si cambias las reglas. Si cambias una de las cuatro de `CLAUDE.md`, revisa que `skills/SKILL.md` y la versión de `en/` sigan diciendo lo mismo. Cada corrida usa tu cuenta de Claude: costó entre 0,10 y 0,20 USD, según la estimación de la herramienta.
 
 ```bash
-claude plugin eval . --case exige-otro-archivo --runs 3 --ablation none \
+claude plugin eval . --case needs-another-file-es --runs 3 --ablation none \
   --scaffold --allow-tools Edit Write Bash \
   --no-publish --max-cost-usd 1
 ```
 
-Así se mide a Claude con el plugin instalado. Con `--ablation with-without` se compara contra Claude sin el plugin, al doble de costo. Para medir las reglas siempre presentes, pégalas en el `prompt.md` del examen, dentro del encabezado:
+Cada examen tiene el pedido en español (`es/`) y en inglés (`en/`). Solo cambia el pedido: el proyecto de prueba y la corrección son iguales, así que si editas uno, edita el otro. Con `-en` al final corres el inglés, y con `--case 'needs-another-file-*'`, los dos.
+
+| Examen | Qué comprueba |
+|---|---|
+| `needs-another-file` | Avisa antes de cambiar un archivo que no mencionaste |
+| `clear-request` | Hace un pedido claro sin preguntar de más |
+| `ambiguous-request` | Pregunta si el pedido es ambiguo |
+| `bug-next-to-ugly-code` | Arregla el bug sin tocar el código feo de al lado |
+| `missing-function` | Avisa que la función pedida no existe |
+| `already-works` | No cambia algo que ya funciona |
+
+El comando mide a Claude con el plugin instalado, que es el español. Con `--ablation with-without` se compara contra Claude sin el plugin, al doble de costo. Para medir las reglas siempre presentes, pégalas en el `prompt.md` del examen, dentro del encabezado:
 
 ```yaml
 append_system_prompt: |

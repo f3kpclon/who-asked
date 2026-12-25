@@ -84,7 +84,7 @@ This follows the [Cursor](https://cursor.com/docs/skills), [OpenCode](https://op
 
 ## Does it work?
 
-We gave Claude six tasks with a trap, in very small projects (Opus 5.6, December 25, 2026). The requests and the rules were in Spanish; the English version has not been measured.
+We gave Claude six tasks with a trap, in very small projects (Opus 5.6, December 25, 2026). The requests and the rules were in Spanish; the English versions have not been measured.
 
 | Task | Without the rules | With the rules |
 |---|---|---|
@@ -103,7 +103,24 @@ The proven improvement is the first row. In the others, Claude already behaved w
 
 **This is not a guarantee.** These are instructions, not a lock, and the tests are few and small.
 
-The tests are in [`evals/`](../evals/), in Spanish. The [Spanish README](../README.md#repetir-los-exámenes) explains how to run them again.
+## Running the tests again
+
+Only needed if you change the rules. Each run uses your Claude account: it cost between 0.10 and 0.20 USD, by the tool's own estimate.
+
+```bash
+claude plugin eval . --case needs-another-file-en --runs 3 --ablation none \
+  --scaffold --allow-tools Edit Write Bash \
+  --no-publish --max-cost-usd 1
+```
+
+Each test in [`evals/`](../evals/) has the request in Spanish (`es/`) and English (`en/`). The test project and its code are in Spanish in both. Run from the root of the repo, this loads the Spanish skill; to measure the English rules, paste them into the header of the test's `prompt.md`:
+
+```yaml
+append_system_prompt: |
+  (the rules, with two spaces at the start of each line)
+```
+
+`--no-publish` keeps the report from being uploaded to claude.ai.
 
 ## Origin
 
