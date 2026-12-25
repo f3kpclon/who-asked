@@ -124,6 +124,6 @@ append_system_prompt: |
 
 ## Origen
 
-Creado a partir de la lectura de [lo que publicó Andrej Karpathy](https://x.com/karpathy/status/2015883857489522876) sobre los errores típicos de la IA al programar.
+Creado a partir de la lectura de [lo que publicó Andrej Karpathy](https://x.com/karpathy/status/2015883857489522876) sobre los errores típicos de la IA al programar, y de nuestra propia forma de trabajo: entender por qué hace falta un cambio antes de hacerlo, y parar cuando ya está bien.
 
 Licencia MIT.
