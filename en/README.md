@@ -19,7 +19,7 @@ They are in [`CLAUDE.md`](CLAUDE.md):
 
 Trivial changes are exempt.
 
-The [skill](skills/think-before-touch/SKILL.md) turns these rules into a procedure: what to investigate, when to continue and when to wait, and a block that shows the reason for each change **before** editing.
+The [skill](skills/SKILL.md) turns these rules into a procedure: what to investigate, when to continue and when to wait, and a block that shows the reason for each change **before** editing.
 
 ## Using it in Claude Code
 
@@ -70,8 +70,8 @@ PROJECT=/path/to/your-project
 (echo; cat en/CLAUDE.md) >> "$PROJECT/AGENTS.md"
 
 # The skill, the full procedure
-mkdir -p "$PROJECT/.agents/skills"
-cp -R en/skills/think-before-touch "$PROJECT/.agents/skills/"
+mkdir -p "$PROJECT/.agents/skills/think-before-touch"
+cp en/skills/SKILL.md "$PROJECT/.agents/skills/think-before-touch/"
 ```
 
 You can use the rules alone or add the skill as well. If you copy the skill, add this line to `AGENTS.md` so it is used without being asked for:

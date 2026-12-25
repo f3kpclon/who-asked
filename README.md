@@ -19,7 +19,7 @@ Están en [`CLAUDE.md`](CLAUDE.md):
 
 Los cambios triviales quedan fuera.
 
-La [skill](skills/antes-de-tocar/SKILL.md) convierte estas reglas en un procedimiento: qué investigar, cuándo seguir y cuándo esperar, y un bloque que muestra el porqué de cada cambio **antes** de editar.
+La [skill](skills/SKILL.md) convierte estas reglas en un procedimiento: qué investigar, cuándo seguir y cuándo esperar, y un bloque que muestra el porqué de cada cambio **antes** de editar.
 
 ## Cómo usarlo en Claude Code
 
@@ -70,8 +70,8 @@ PROYECTO=/ruta/a/tu-proyecto
 (echo; cat CLAUDE.md) >> "$PROYECTO/AGENTS.md"
 
 # La skill, el procedimiento completo
-mkdir -p "$PROYECTO/.agents/skills"
-cp -R skills/antes-de-tocar "$PROYECTO/.agents/skills/"
+mkdir -p "$PROYECTO/.agents/skills/antes-de-tocar"
+cp skills/SKILL.md "$PROYECTO/.agents/skills/antes-de-tocar/"
 ```
 
 Puedes usar solo las reglas o también la skill. Si copias la skill, agrega esta línea a `AGENTS.md` para que se use sin pedirla:
@@ -105,7 +105,7 @@ La mejora comprobada es la primera fila. En las demás, Claude ya se portaba bie
 
 ## Repetir los exámenes
 
-Solo hace falta si cambias las reglas. Si cambias una de las cuatro de `CLAUDE.md`, revisa que `skills/antes-de-tocar/SKILL.md` y la versión de `en/` sigan diciendo lo mismo. Cada corrida usa tu cuenta de Claude: costó entre 0,10 y 0,20 USD, según la estimación de la herramienta.
+Solo hace falta si cambias las reglas. Si cambias una de las cuatro de `CLAUDE.md`, revisa que `skills/SKILL.md` y la versión de `en/` sigan diciendo lo mismo. Cada corrida usa tu cuenta de Claude: costó entre 0,10 y 0,20 USD, según la estimación de la herramienta.
 
 ```bash
 claude plugin eval . --case exige-otro-archivo --runs 3 --ablation none \
