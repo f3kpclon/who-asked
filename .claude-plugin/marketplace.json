@@ -1,0 +1,16 @@
+{
+  "name": "think-before-touch",
+  "owner": {
+    "name": "Félix Sotelo"
+  },
+  "metadata": {
+    "description": "Claude entiende, verifica y justifica antes de modificar código."
+  },
+  "plugins": [
+    {
+      "name": "think-before-touch",
+      "source": "./",
+      "description": "Claude entiende, verifica y justifica antes de modificar código."
+    }
+  ]
+}

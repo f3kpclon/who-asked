@@ -1,7 +1,7 @@
 {
   "name": "think-before-touch",
   "version": "0.1.0",
-  "description": "Exámenes de las reglas de CLAUDE.md. No se instala: este archivo solo existe para correr claude plugin eval.",
+  "description": "Claude entiende, verifica y justifica antes de modificar código.",
   "author": {
     "name": "Félix Sotelo"
   },

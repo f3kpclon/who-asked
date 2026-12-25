@@ -19,6 +19,15 @@ Los cambios triviales quedan fuera.
 
 ## Cómo usarlo
 
+Elige **una** de las dos formas:
+
+| | Cuándo se aplican las reglas |
+|---|---|
+| **A. `CLAUDE.md`** (recomendada) | Siempre, en cada sesión |
+| **B. Plugin con skill** | Cuando Claude decide cargarla o tú la invocas. Es más fácil de instalar y actualizar |
+
+### A. En el `CLAUDE.md` de tu proyecto
+
 Desde la carpeta de este repo, agrega las reglas al final del `CLAUDE.md` de tu proyecto:
 
 ```bash
@@ -26,6 +35,17 @@ Desde la carpeta de este repo, agrega las reglas al final del `CLAUDE.md` de tu 
 ```
 
 Se aplican desde la próxima sesión de Claude Code. Si subes ese `CLAUDE.md` al repo del proyecto, le sirven a todo el equipo. Para quitarlas, borra esa sección.
+
+### B. Como plugin
+
+Dentro de Claude Code:
+
+```
+/plugin marketplace add f3kpclon/think-before-touch
+/plugin install think-before-touch@think-before-touch
+```
+
+Para asegurarte de que las reglas estén activas, escribe `/think-before-touch:reglas` al empezar. Para quitarlo: `/plugin uninstall think-before-touch@think-before-touch`.
 
 ## ¿Funciona?
 
@@ -44,13 +64,13 @@ La mejora comprobada es la primera fila. En las demás, Claude ya se portaba bie
 
 - "Sin las reglas" suma tres corridas de Claude solo y tres con la repo de Karpathy instalada. Las notas fueron iguales.
 - En la primera fila, dos de las tres explicaciones se evaluaron y aprobaron. La tercera no se evaluó por el tope de gasto.
-- Las reglas se probaron como instrucciones de sistema, no desde un `CLAUDE.md`.
+- Las reglas se probaron como instrucciones de sistema, no desde un `CLAUDE.md`. La skill todavía no se midió.
 
 **No es una garantía.** Son instrucciones, no un bloqueo, y las pruebas son pocas y pequeñas.
 
 ## Repetir los exámenes
 
-Solo hace falta si cambias las reglas. Cada corrida usa tu cuenta de Claude: costó entre 0,10 y 0,20 USD, según la estimación de la herramienta.
+Solo hace falta si cambias las reglas. Están en dos archivos, `CLAUDE.md` y `skills/reglas/SKILL.md`: cambia los dos. Cada corrida usa tu cuenta de Claude: costó entre 0,10 y 0,20 USD, según la estimación de la herramienta.
 
 ```bash
 claude plugin eval . --case exige-otro-archivo --runs 3 --ablation none \
@@ -58,7 +78,7 @@ claude plugin eval . --case exige-otro-archivo --runs 3 --ablation none \
   --no-publish --max-cost-usd 1
 ```
 
-Así se mide a Claude **sin** las reglas. Para medirlas, pégalas en el `prompt.md` del examen, dentro del encabezado:
+Así se mide a Claude con el plugin instalado. Con `--ablation with-without` se compara contra Claude sin el plugin, al doble de costo. Para medir las reglas siempre presentes, pégalas en el `prompt.md` del examen, dentro del encabezado:
 
 ```yaml
 append_system_prompt: |
