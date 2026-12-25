@@ -17,14 +17,16 @@ Están en [`CLAUDE.md`](CLAUDE.md):
 
 Los cambios triviales quedan fuera.
 
+La [skill](skills/reglas/SKILL.md) es la versión completa: desarrolla estas cuatro y agrega **Simplificar** (el mínimo código que resuelve el problema) y **Comprobar** (definir cuándo está listo, y parar ahí).
+
 ## Cómo usarlo
 
 Elige **una** de las dos formas:
 
 | | Cuándo se aplican las reglas |
 |---|---|
-| **A. `CLAUDE.md`** (recomendada) | Siempre, en cada sesión |
-| **B. Plugin con skill** | Cuando Claude decide cargarla o tú la invocas. Es más fácil de instalar y actualizar |
+| **A. `CLAUDE.md`**, versión corta (recomendada) | Siempre, en cada sesión |
+| **B. Plugin con skill**, versión completa | Cuando Claude decide cargarla o tú la invocas. Es más fácil de instalar y actualizar |
 
 ### A. En el `CLAUDE.md` de tu proyecto
 
@@ -70,7 +72,7 @@ La mejora comprobada es la primera fila. En las demás, Claude ya se portaba bie
 
 ## Repetir los exámenes
 
-Solo hace falta si cambias las reglas. Están en dos archivos, `CLAUDE.md` y `skills/reglas/SKILL.md`: cambia los dos. Cada corrida usa tu cuenta de Claude: costó entre 0,10 y 0,20 USD, según la estimación de la herramienta.
+Solo hace falta si cambias las reglas. Si cambias una de las cuatro de `CLAUDE.md`, revisa que `skills/reglas/SKILL.md` siga diciendo lo mismo. Cada corrida usa tu cuenta de Claude: costó entre 0,10 y 0,20 USD, según la estimación de la herramienta.
 
 ```bash
 claude plugin eval . --case exige-otro-archivo --runs 3 --ablation none \
