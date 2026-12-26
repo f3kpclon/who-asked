@@ -12,7 +12,7 @@ You ask Claude for something and, to get there, it changes a file you never ment
 
 ## The rules
 
-They are in [`CLAUDE.md`](CLAUDE.md):
+They are in [`global.md`](global.md):
 
 1. **Understand:** if the request can be read in different ways, it looks for the answer in the code. If it isn't there, it asks one question and doesn't write.
 2. **Verify:** it checks its proposal before writing it, and says what it could not check.
@@ -25,57 +25,38 @@ The [skill](skills/SKILL.md) turns these rules into a procedure: what to investi
 
 ## Using it in Claude Code
 
-Pick **one** of the three:
+Pick **one** of the two:
 
 | | When the rules apply |
 |---|---|
 | **A. `CLAUDE.md`**, the four rules (recommended) | Always, in every session |
-| **B. Plugin with the skill**, the full procedure | When Claude decides to load it or you invoke it. Easier to install and update |
-| **C. Plugin and global `CLAUDE.md`**, both together | Always, in all your projects |
+| **B. Installer**, the skill and the rules | Always, in all your projects |
 
 ### A. In your project's `CLAUDE.md`
 
-From the root of this repo, append the rules to your project's `CLAUDE.md`:
+From the root of this repo, append the rules to your project's `CLAUDE.md` (`sed 2d` drops the line that loads the skill):
 
 ```bash
-(echo; cat en/CLAUDE.md) >> /path/to/your-project/CLAUDE.md
+(echo; sed 2d en/global.md) >> /path/to/your-project/CLAUDE.md
 ```
 
 They apply from the next Claude Code session. If you commit that `CLAUDE.md` to the project, the whole team gets them. To remove them, delete that section.
 
-### B. As a plugin
+### B. In all your projects
 
-Inside Claude Code:
-
-```
-/plugin marketplace add f3kpclon/who-asked
-/plugin install who-asked-en@who-asked
-```
-
-To have Claude use it without being asked, add this line to your project's `CLAUDE.md`:
-
-```markdown
-Before the first code edit of each request, load the `who-asked-en:think-before-touch` skill, even if it was already loaded in this session, and show its block in a message before editing. Not needed for trivial changes.
+```bash
+git clone https://github.com/f3kpclon/who-asked
+cd who-asked
+bash install.sh
 ```
 
-You can also load it by hand with `/who-asked-en:think-before-touch`. To remove it: `/plugin uninstall who-asked-en@who-asked`.
+It copies the skill to `~/.claude/skills/` and appends the rules, with the line that loads the skill, to your `~/.claude/CLAUDE.md`, which Claude Code reads in all your projects. The four rules stay as a fallback in case the skill does not load. They apply from the next session.
 
-The plugin without `-en` is the Spanish version. Install only one language.
+- **Language:** the installer asks whether you want Spanish (`es`, the default) or English (`en`). To skip the question, use `bash install.sh en` or `bash install.sh es`. Install only one language; to switch, run `bash uninstall.sh` first.
+- **Update:** `git pull` and `bash install.sh en` again. It updates the skill but does not touch the rules already in your `CLAUDE.md`. To renew them, run `bash uninstall.sh` before `git pull`, then install again.
+- **Remove:** `bash uninstall.sh` (needs Python 3). If you edited the rules, it warns you and leaves them for you to delete by hand.
 
-### C. In all your projects
-
-Install the plugin (option B) and paste this into your `~/.claude/CLAUDE.md`, which Claude Code reads in all your projects:
-
-```markdown
-## Before touching code — except trivial changes
-Before the first code edit of each request, load the `who-asked-en:think-before-touch` skill, even if it was already loaded in this session, and show its block in a message before editing. If it does not load, these rules still apply:
-1. **Understand** — look for the answer in the code; if readings with different outcomes remain, ask ONE question and don't write
-2. **Verify** — check the proposal before writing it; say what was not checked
-3. **Justify** — per file: why it is needed and what happens if it is left alone. If the answer is "nothing", leave it alone
-4. **Stay in scope** — need to go beyond the request? Stop, explain and wait for approval. Optional improvements: mention them, don't make them
-```
-
-The four rules stay as a fallback in case the skill does not load. To remove it, delete that section and uninstall the plugin.
+We have only tried this on macOS. The installer's messages are in Spanish.
 
 ## Using it in Cursor, OpenCode and Codex
 
@@ -85,7 +66,7 @@ All three read rules from `AGENTS.md` and skills from `.agents/skills/`. From th
 PROJECT=/path/to/your-project
 
 # The four rules, always active
-(echo; cat en/CLAUDE.md) >> "$PROJECT/AGENTS.md"
+(echo; sed 2d en/global.md) >> "$PROJECT/AGENTS.md"
 
 # The skill, the full procedure
 mkdir -p "$PROJECT/.agents/skills/think-before-touch"
@@ -131,7 +112,7 @@ claude plugin eval . --case needs-another-file-en --runs 3 --ablation none \
   --no-publish --max-cost-usd 1
 ```
 
-Each test in [`evals/`](../evals/) has the request in Spanish (`es/`) and English (`en/`). The test project and its code are in Spanish in both. Run from the root of the repo, this loads the Spanish skill; to measure the English rules, paste them into the header of the test's `prompt.md`:
+Each test in [`evals/`](../evals/) has the request in Spanish (`es/`) and English (`en/`). The test project and its code are in Spanish in both. Run it from the root of the repo. The command measures Claude alone, without the rules; to measure the rules, paste them into the header of the test's `prompt.md`:
 
 ```yaml
 append_system_prompt: |

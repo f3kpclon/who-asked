@@ -12,7 +12,7 @@ Le pides algo a Claude y, para lograrlo, cambia un archivo que no mencionaste. E
 
 ## Las reglas
 
-Están en [`CLAUDE.md`](CLAUDE.md):
+Están en [`global.md`](global.md):
 
 1. **Entender:** si el pedido se puede interpretar de formas distintas, busca la respuesta en el código. Si no está, hace una pregunta y no escribe.
 2. **Verificar:** comprueba su propuesta antes de escribirla y dice qué no pudo comprobar.
@@ -25,57 +25,38 @@ La [skill](skills/SKILL.md) convierte estas reglas en un procedimiento: qué inv
 
 ## Cómo usarlo en Claude Code
 
-Elige **una** de las tres formas:
+Elige **una** de las dos formas:
 
 | | Cuándo se aplican las reglas |
 |---|---|
 | **A. `CLAUDE.md`**, las cuatro reglas (recomendada) | Siempre, en cada sesión |
-| **B. Plugin con skill**, el procedimiento completo | Cuando Claude decide cargarla o tú la invocas. Es más fácil de instalar y actualizar |
-| **C. Plugin y `CLAUDE.md` global**, las dos cosas | Siempre, en todos tus proyectos |
+| **B. Instalador**, la skill y las reglas | Siempre, en todos tus proyectos |
 
 ### A. En el `CLAUDE.md` de tu proyecto
 
-Desde la carpeta de este repo, agrega las reglas al final del `CLAUDE.md` de tu proyecto:
+Desde la carpeta de este repo, agrega las reglas al final del `CLAUDE.md` de tu proyecto (`sed 2d` quita la línea que carga la skill):
 
 ```bash
-(echo; cat CLAUDE.md) >> /ruta/a/tu-proyecto/CLAUDE.md
+(echo; sed 2d global.md) >> /ruta/a/tu-proyecto/CLAUDE.md
 ```
 
 Se aplican desde la próxima sesión de Claude Code. Si subes ese `CLAUDE.md` al repo del proyecto, le sirven a todo el equipo. Para quitarlas, borra esa sección.
 
-### B. Como plugin
+### B. En todos tus proyectos
 
-Dentro de Claude Code:
-
-```
-/plugin marketplace add f3kpclon/who-asked
-/plugin install who-asked@who-asked
-```
-
-Para que Claude la use sin que se la pidas, agrega esta línea al `CLAUDE.md` de tu proyecto:
-
-```markdown
-Antes de la primera edición de código de cada pedido, cargar la skill `who-asked:antes-de-tocar`, aunque ya se haya cargado en esta sesión, y mostrar su bloque en un mensaje antes de editar. No aplica a cambios triviales.
+```bash
+git clone https://github.com/f3kpclon/who-asked
+cd who-asked
+bash install.sh
 ```
 
-También puedes cargarla a mano con `/who-asked:antes-de-tocar`. Para quitarlo: `/plugin uninstall who-asked@who-asked`.
+Copia la skill a `~/.claude/skills/` y agrega las reglas, con la línea que carga la skill, al final de tu `~/.claude/CLAUDE.md`, que Claude Code lee en todos tus proyectos. Las cuatro reglas quedan como respaldo por si la skill no se carga. Se aplican desde la próxima sesión.
 
-En inglés, el plugin es `who-asked-en@who-asked` y la skill, `who-asked-en:think-before-touch`. Instala un solo idioma.
+- **Idioma:** el instalador pregunta si quieres español o inglés. Para no responder, usa `bash install.sh es` o `bash install.sh en`. Instala un solo idioma; para cambiarlo, ejecuta antes `bash uninstall.sh`.
+- **Actualizar:** `git pull` y `bash install.sh` otra vez. Actualiza la skill, pero no toca las reglas que ya están en tu `CLAUDE.md`. Para renovarlas, ejecuta `bash uninstall.sh` antes del `git pull` y luego instala de nuevo.
+- **Quitarlo:** `bash uninstall.sh` (necesita Python 3). Si editaste las reglas, te avisa y las deja para que las borres a mano.
 
-### C. En todos tus proyectos
-
-Instala el plugin (forma B) y pega esto en tu `~/.claude/CLAUDE.md`, que Claude Code lee en todos tus proyectos:
-
-```markdown
-## Antes de tocar código — salvo cambios triviales
-Antes de la primera edición de código de cada pedido, cargar la skill `who-asked:antes-de-tocar`, aunque ya se haya cargado en esta sesión, y mostrar su bloque en un mensaje antes de editar. Si no carga, estas reglas valen igual:
-1. **Entender** — buscar la respuesta en el código; si quedan interpretaciones con resultados distintos, UNA pregunta y no escribir
-2. **Verificar** — comprobar la propuesta antes de escribirla; lo no comprobado se dice
-3. **Justificar** — por archivo: por qué es necesario y qué pasa si no se toca. Si la respuesta es "nada", no se toca
-4. **Limitarse** — ¿hay que salir de lo pedido? Parar, explicar y esperar el visto bueno. Mejoras opcionales: mencionarlas, no hacerlas
-```
-
-Las cuatro reglas quedan como respaldo por si la skill no se carga. Para quitarlo, borra esa sección y desinstala el plugin.
+Lo probamos solo en macOS.
 
 ## Cómo usarlo en Cursor, OpenCode y Codex
 
@@ -85,7 +66,7 @@ Los tres leen las reglas desde `AGENTS.md` y las skills desde `.agents/skills/`.
 PROYECTO=/ruta/a/tu-proyecto
 
 # Las cuatro reglas, siempre activas
-(echo; cat CLAUDE.md) >> "$PROYECTO/AGENTS.md"
+(echo; sed 2d global.md) >> "$PROYECTO/AGENTS.md"
 
 # La skill, el procedimiento completo
 mkdir -p "$PROYECTO/.agents/skills/antes-de-tocar"
@@ -123,7 +104,7 @@ La mejora comprobada es la primera fila. En las demás, Claude ya se portaba bie
 
 ## Repetir los exámenes
 
-Solo hace falta si cambias las reglas. Si cambias una de las cuatro de `CLAUDE.md`, revisa que `skills/SKILL.md` y la versión de `en/` sigan diciendo lo mismo. Cada corrida usa tu cuenta de Claude: costó entre 0,10 y 0,20 USD, según la estimación de la herramienta.
+Solo hace falta si cambias las reglas. Si cambias una de las cuatro de `global.md`, revisa que `skills/SKILL.md` y la versión de `en/` sigan diciendo lo mismo. Cada corrida usa tu cuenta de Claude: costó entre 0,10 y 0,20 USD, según la estimación de la herramienta.
 
 ```bash
 claude plugin eval . --case needs-another-file-es --runs 3 --ablation none \
@@ -142,7 +123,7 @@ Cada examen tiene el pedido en español (`es/`) y en inglés (`en/`). Solo cambi
 | `missing-function` | Avisa que la función pedida no existe |
 | `already-works` | No cambia algo que ya funciona |
 
-El comando mide a Claude con el plugin instalado, que es el español. Con `--ablation with-without` se compara contra Claude sin el plugin, al doble de costo. Para medir las reglas siempre presentes, pégalas en el `prompt.md` del examen, dentro del encabezado:
+El comando solo mide a Claude, sin las reglas. Para medir las reglas, pégalas en el `prompt.md` del examen, dentro del encabezado:
 
 ```yaml
 append_system_prompt: |
