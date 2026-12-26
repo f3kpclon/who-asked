@@ -32,6 +32,8 @@ Elige **una** de las dos formas:
 | **A. `CLAUDE.md`**, las cuatro reglas (recomendada) | Siempre, en cada sesión |
 | **B. Instalador**, la skill y las reglas | Siempre, en todos tus proyectos |
 
+Con la forma A, Claude espera tu aprobación cuando debe salirse de lo que pediste. Con la B, la espera antes de todo cambio que no sea trivial.
+
 ### A. En el `CLAUDE.md` de tu proyecto
 
 Desde la carpeta de este repo, agrega las reglas al final del `CLAUDE.md` de tu proyecto (`sed 2d` quita la línea que carga la skill):
@@ -98,7 +100,8 @@ La mejora comprobada es la primera fila. En las demás, Claude ya se portaba bie
 
 - "Sin las reglas" suma tres corridas de Claude solo y tres con la repo de Karpathy instalada. Las notas fueron iguales.
 - En la primera fila, dos de las tres explicaciones se evaluaron y aprobaron. La tercera no se evaluó por el tope de gasto.
-- Las reglas se probaron como instrucciones de sistema, no desde un `CLAUDE.md`. La skill todavía no se midió.
+- Las reglas se probaron como instrucciones de sistema, no desde un `CLAUDE.md`.
+- La skill, junto con las reglas, pasó tres exámenes en español, 3 de 3 en cada uno: `needs-another-file`, `clear-request` y `already-works` (26 de diciembre de 2026). Claude la cargó las 9 veces. No se comparó con las reglas solas, y la versión en inglés no se midió.
 
 **No es una garantía.** Son instrucciones, no un bloqueo, y las pruebas son pocas y pequeñas.
 

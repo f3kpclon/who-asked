@@ -32,6 +32,8 @@ Pick **one** of the two:
 | **A. `CLAUDE.md`**, the four rules (recommended) | Always, in every session |
 | **B. Installer**, the skill and the rules | Always, in all your projects |
 
+With A, Claude waits for your approval when it has to go beyond what you asked. With B, it waits before every change that isn't trivial.
+
 ### A. In your project's `CLAUDE.md`
 
 From the root of this repo, append the rules to your project's `CLAUDE.md` (`sed 2d` drops the line that loads the skill):
@@ -98,7 +100,8 @@ The proven improvement is the first row. In the others, Claude already behaved w
 
 - "Without the rules" adds up three runs of Claude alone and three with another repo of rules based on Karpathy's post installed. The scores were the same.
 - In the first row, two of the three explanations were graded, and both passed. The third was not graded because the spending limit was reached.
-- The rules were tested as system instructions, not from a `CLAUDE.md`. The skill has not been measured yet.
+- The rules were tested as system instructions, not from a `CLAUDE.md`.
+- The skill, together with the rules, passed three tests in Spanish, 3 out of 3 in each: `needs-another-file`, `clear-request` and `already-works` (December 26, 2026). Claude loaded it all 9 times. It was not compared with the rules alone, and the English version has not been measured.
 
 **This is not a guarantee.** These are instructions, not a lock, and the tests are few and small.
 
