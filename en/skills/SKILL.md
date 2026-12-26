@@ -36,6 +36,8 @@ A question you can settle yourself is not passed on to the person, and does not 
 
 Write it as a message to the person, before any edit, including edits made through a script. Thinking it doesn't count: if it isn't in a message, they didn't see it. End your reply there, with a question; you edit once they say yes.
 
+Only an explicit approval given after the block counts. A "yes" to an idea, given before you showed it, is not enough: show the block and wait.
+
 ```
 Understood:  the request, in one sentence
 Verified:    what I checked → how

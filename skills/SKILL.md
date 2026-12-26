@@ -36,6 +36,8 @@ Una duda que puedes resolver tú no se le pasa a la persona, ni aparece como "ha
 
 Escríbelo como mensaje a la persona, antes de cualquier edición, también si editas con un script. Pensarlo no cuenta: si no está en un mensaje, no lo vio. Termina tu respuesta ahí, con una pregunta; editas cuando te diga que sí.
 
+Solo vale una aprobación explícita y posterior al bloque. Un "sí" a una idea, dado antes de mostrarlo, no alcanza: muestra el bloque y espera.
+
 ```
 Entendí:       el pedido, en una frase
 Verifiqué:     qué comprobé → con qué
