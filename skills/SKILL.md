@@ -26,6 +26,7 @@ Una duda que puedes resolver tú no se le pasa a la persona, ni aparece como "ha
 |---|---|
 | Está claro y cabe en lo pedido | Muestra el bloque del paso 3 y **espera su aprobación** |
 | Pedido abierto: refactorizar, mejorar, limpiar | Di qué problema concreto encontraste, muestra el bloque y **espera su aprobación** |
+| Es grande: varias etapas o decisiones que se pueden aprobar por separado | Muestra las etapas en orden, una línea cada una, y el bloque solo de la primera. **Espera su aprobación** antes de cada etapa |
 | Dos lecturas llevan a resultados distintos | UNA pregunta, con tu recomendación. No edites |
 | Hay que tocar un archivo o comportamiento que no mencionó | Muestra el bloque y **espera su aprobación** |
 | El pedido se apoya en algo que no existe | Dilo, muestra qué hay en su lugar y espera |

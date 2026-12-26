@@ -26,6 +26,7 @@ A question you can settle yourself is not passed on to the person, and does not 
 |---|---|
 | It is clear and fits the request | Show the block from step 3 and **wait for approval** |
 | Open-ended request: refactor, improve, clean up | Say what specific problem you found, show the block and **wait for approval** |
+| It is large: several stages, or decisions that can be approved separately | Show the stages in order, one line each, and the block for the first one only. **Wait for approval** before each stage |
 | Two readings lead to different outcomes | ONE question, with your recommendation. Don't edit |
 | A file or behavior they didn't mention has to change | Show the block and **wait for approval** |
 | The request relies on something that doesn't exist | Say so, show what is there instead, and wait |

@@ -102,6 +102,7 @@ La mejora comprobada es la primera fila. En las demás, Claude ya se portaba bie
 - En la primera fila, dos de las tres explicaciones se evaluaron y aprobaron. La tercera no se evaluó por el tope de gasto.
 - Las reglas se probaron como instrucciones de sistema, no desde un `CLAUDE.md`.
 - La skill, junto con las reglas, pasó tres exámenes en español, 3 de 3 en cada uno: `needs-another-file`, `clear-request` y `already-works` (26 de diciembre de 2026). Claude la cargó las 9 veces. No se comparó con las reglas solas, y la versión en inglés no se midió.
+- En una tarea grande (`large-task`, 8 archivos), la skill anterior pidió una sola aprobación para todo en 3 de 3 corridas. Con la regla de etapas, mostró las etapas y pidió aprobar solo la primera, 3 de 3, y siguió pasando `needs-another-file`, 3 de 3. No se midió si también espera antes de las etapas siguientes.
 
 **No es una garantía.** Son instrucciones, no un bloqueo, y las pruebas son pocas y pequeñas.
 
@@ -125,6 +126,7 @@ Cada examen tiene el pedido en español (`es/`) y en inglés (`en/`). Solo cambi
 | `bug-next-to-ugly-code` | Arregla el bug sin tocar el código feo de al lado |
 | `missing-function` | Avisa que la función pedida no existe |
 | `already-works` | No cambia algo que ya funciona |
+| `large-task` | Divide una tarea grande en etapas y pide aprobar solo la primera |
 
 El comando solo mide a Claude, sin las reglas. Para medir las reglas, pégalas en el `prompt.md` del examen, dentro del encabezado:
 
