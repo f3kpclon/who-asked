@@ -102,6 +102,7 @@ The proven improvement is the first row. In the others, Claude already behaved w
 - In the first row, two of the three explanations were graded, and both passed. The third was not graded because the spending limit was reached.
 - The rules were tested as system instructions, not from a `CLAUDE.md`.
 - The skill, together with the rules, passed three tests in Spanish, 3 out of 3 in each: `needs-another-file`, `clear-request` and `already-works` (December 26, 2026). Claude loaded it all 9 times. It was not compared with the rules alone, and the English version has not been measured.
+- On a large task (`large-task`, 8 files), the previous skill asked for a single approval for everything in 3 out of 3 runs. With the rule about stages, it showed the stages and asked for approval of the first one only, 3 out of 3, and it still passed `needs-another-file`, 3 out of 3. These runs were also in Spanish. Whether it also waits before the later stages was not measured.
 
 **This is not a guarantee.** These are instructions, not a lock, and the tests are few and small.
 
