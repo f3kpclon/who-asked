@@ -103,7 +103,7 @@ La mejora comprobada es la primera fila. En las demás, Claude ya se portaba bie
 - Las reglas se probaron como instrucciones de sistema, no desde un `CLAUDE.md`.
 - La skill, junto con las reglas, pasó tres exámenes en español, 3 de 3 en cada uno: `needs-another-file`, `clear-request` y `already-works` (26 de diciembre de 2026). Claude la cargó las 9 veces. No se comparó con las reglas solas, y la versión en inglés no se midió.
 - En una tarea grande (`large-task`, 8 archivos), la skill anterior pidió una sola aprobación para todo en 3 de 3 corridas. Con la regla de etapas, mostró las etapas y pidió aprobar solo la primera, 3 de 3, y siguió pasando `needs-another-file`, 3 de 3. No se midió si también espera antes de las etapas siguientes.
-- En una conversación real y larga, la skill anterior editó sin mostrar el bloque, 2 de 2 veces, porque la persona ya había dicho que sí a la idea. Con la regla de que la aprobación debe ser posterior al bloque, se detuvo y lo mostró, en la única corrida que hicimos. `clear-request` siguió pasando, 3 de 3. Esa conversación no está en el repo porque es privada.
+- En una conversación real y larga, la skill anterior editó sin mostrar el bloque, 2 de 2 veces, después de que la persona dijera que sí a la idea. En una conversación corta con el mismo tipo de "sí" no falló, 3 de 3, así que no sabemos la causa exacta. Con la regla de que la aprobación debe ser posterior al bloque, se detuvo y lo mostró, en la única corrida que hicimos. `clear-request` siguió pasando, 3 de 3. Esa conversación no está en el repo porque es privada.
 
 **No es una garantía.** Son instrucciones, no un bloqueo, y las pruebas son pocas y pequeñas.
 
