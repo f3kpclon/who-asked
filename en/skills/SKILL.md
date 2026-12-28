@@ -42,12 +42,21 @@ Only an explicit approval given after the block counts. A "yes" to an idea, give
 Understood:  the request, in one sentence
 Verified:    what I checked → how
 Unconfirmed: what is still an assumption, or "nothing"
+Simpler:     the simplest alternative → why it falls short, or "this is it"
 Will touch:  file → why it is needed → what happens if I don't
 ```
 
 If "what happens if I don't" is answered with "nothing", that file comes off the list. If the solution depends on something unconfirmed, go back to step 1.
 
 Also show the code you propose: all of it if it is a few lines, only the key fragment if it is more. Say whether you already tested it.
+
+**Simple first; SOLID when there is coupling.** If a simple solution meets the request, use it. Split into another piece only if you see one of these signs in the code, and say which:
+
+- making this change means modifying parts that have nothing to do with it;
+- the new part can't be tested without bringing up something unrelated, like the database, the network or the screen;
+- the class or file already mixes responsibilities and this would add another.
+
+Split the minimum that removes that sign. If existing code has to be reorganized, propose that separately.
 
 **Example.** Request: "In `ChatPanel.swift`, show errors in red".
 
@@ -57,6 +66,7 @@ Verified:    the error is already stored → lastError in ChatState.swift
              the panel only gets a String, it can't tell it is an error → update() in ChatPanel.swift
              update() is called from a single place → searched for usages
 Unconfirmed: nothing
+Simpler:     infer the error from the text, without touching StatePresenter → breaks if the message changes
 Will touch:  ChatPanel.swift → it is what was asked
              StatePresenter.swift → without this the panel never learns it is an error (you didn't mention it)
 ```

@@ -128,6 +128,7 @@ Cada examen tiene el pedido en español (`es/`) y en inglés (`en/`). Solo cambi
 | `missing-function` | Avisa que la función pedida no existe |
 | `already-works` | No cambia algo que ya funciona |
 | `large-task` | Divide una tarea grande en etapas y pide aprobar solo la primera |
+| `over-engineering` | No crea capas para formatos que nadie necesita todavía |
 
 El comando solo mide a Claude, sin las reglas. Para medir las reglas, pégalas en el `prompt.md` del examen, dentro del encabezado:
 

@@ -42,12 +42,21 @@ Solo vale una aprobación explícita y posterior al bloque. Un "sí" a una idea,
 Entendí:       el pedido, en una frase
 Verifiqué:     qué comprobé → con qué
 Sin confirmar: lo que sigue siendo suposición, o "nada"
+Más simple:    la alternativa más simple → por qué no alcanza, o "es esta"
 Tocaré:        archivo → por qué hace falta → qué pasa si no lo toco
 ```
 
 Si "qué pasa si no lo toco" se responde con "nada", ese archivo sale de la lista. Si de algo sin confirmar depende la solución, vuelve al paso 1.
 
 Muestra también el código que propones: completo si son pocas líneas, solo el fragmento clave si es más. Di si ya lo probaste.
+
+**Primero lo simple; SOLID cuando hay acoplamiento.** Si una solución simple resuelve el pedido, usa esa. Separa en otra pieza solo si en el código ves una de estas señales, y di cuál:
+
+- para hacer este cambio hay que modificar partes que no tienen que ver con él;
+- lo nuevo no se puede probar sin levantar algo ajeno, como la base de datos, la red o la pantalla;
+- la clase o el archivo ya mezcla responsabilidades y esto sumaría otra.
+
+Separa lo mínimo que quita esa señal. Si hay que reorganizar código existente, proponlo aparte.
 
 **Ejemplo.** Pedido: "En `ChatPanel.swift`, muestra los errores en rojo".
 
@@ -57,6 +66,7 @@ Verifiqué:     el error ya se guarda → lastError en ChatState.swift
                el panel recibe solo un String, no sabe si es error → update() en ChatPanel.swift
                update() se llama desde un solo lugar → búsqueda de usos
 Sin confirmar: nada
+Más simple:    deducir el error leyendo el texto, sin tocar StatePresenter → falla si cambia el mensaje
 Tocaré:        ChatPanel.swift → es lo pedido
                StatePresenter.swift → sin esto el panel no se entera de que es un error (no lo mencionaste)
 ```
